@@ -1,46 +1,56 @@
 public class Main {
     public static void main(String[] args) {
-        Book A = new Book("lld-1", "LLD", 4);
-        System.out.println("A:" + A);
+        Book lldBook = new Book("lld-1", "LLD", 4);
+        System.out.println("lldBook: " + lldBook);
         try {
-            Book B = new Book(null, null, 5);
-            System.out.println(B);
+            Book nullBook = new Book(null, null, 5);
+            System.out.println(nullBook);
         } catch (Exception e) {
-            System.out.println("B is not created because :: " + e);
+            System.out.println("nullBook is not created because :: " + e);
         }
         try {
-            Book C = new Book("", "", 3);
-            System.out.println(C);
+            Book emptyBook = new Book("", "", 3);
+            System.out.println(emptyBook);
         } catch (Exception e) {
-            System.out.println("C is not created because :: " + e);
+            System.out.println("emptyBook is not created because :: " + e);
         }
         try {
-            Book D = new Book("hld-1", "HLD", 0);
-            System.out.println(D);
+            Book hldBook = new Book("hld-1", "HLD", 0);
+            System.out.println(hldBook);
         } catch (Exception e) {
-            System.out.println("D is not created because :: " + e);
+            System.out.println("hldBook is not created because :: " + e);
         }
-        Book E = new Book("cs-1", "CS", 3);
-        System.out.println("E: " + E);
+        Book csBook = new Book("cs-1", "CS", 3);
+        System.out.println("csBook: " + csBook);
 
         // 2 books borrowed from A
-        A.borrow(2);
-        System.out.println("After borrowing 2 books A has " + A);
+        lldBook.borrow(2);
+        System.out.println("After borrowing 2 books lldBook has " + lldBook);
 
         try {
-            A.borrow(3);
+            lldBook.borrow(3);
         } catch (Exception e) {
             System.out.println("Error in borrowing 3 books from A " + e);
         }
 
+        try {
+            lldBook.borrow(-2);
+        } catch (Exception e) {
+            System.out.println("Error in borrowing -2 books from A " + e);
+        }
+
+        lldBook.returnBook(2);
+        System.out.println("After returning 2 books lldBook has " + lldBook);
+
+
         // 2 books borrowed from E
-        E.borrow(2);
-        System.out.println("After borrowing 2 books E has " + E);
+        csBook.borrow(2);
+        System.out.println("After borrowing 2 books csBook has " + csBook);
 
         try {
-            E.returnBook(12);
+            csBook.returnBook(12);
         } catch (Exception e) {
-            System.out.println("Error in returning 12 books from E " + e);
+            System.out.println("Error in returning 12 books from csBook " + e);
         }
 
     }
