@@ -5,8 +5,8 @@ public class Book {
     private int availableCopies;
 
     Book(String ISBN, String title, int totalCopies) {
-        if (ISBN == null || ISBN.equals("") || ISBN.length() < 1 || title == null ||
-                title.equals("") || title.length() < 1 || totalCopies < 1) {
+        if (ISBN == null || ISBN.isBlank() || title == null ||
+                title.isBlank() || totalCopies < 1) {
             throw new IllegalArgumentException("Incorrect details : " + ISBN + " " + title + " " + totalCopies);
         }
         this.ISBN = ISBN;
@@ -25,7 +25,7 @@ public class Book {
     }
 
     public void returnBook(int count) {
-        if (count > Integer.MAX_VALUE || count <= 0 || ((this.availableCopies + count) > this.totalCopies)) {
+        if (count <= 0 || count > this.totalCopies - this.availableCopies) {
             throw new IllegalStateException("Cannot return Copies as returning " + count +
                     " is more then total copies of book " + this.totalCopies + " and available copies " +
                     this.availableCopies);
